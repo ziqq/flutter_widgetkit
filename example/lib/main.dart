@@ -1,8 +1,10 @@
+// ignore_for_file: unused_local_variable
+
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/cupertino.dart' show CupertinoButton;
 import 'package:flutter/material.dart';
-import 'dart:async';
-
 import 'package:flutter_widgetkit/flutter_widgetkit.dart';
 import 'package:flutter_widgetkit_example/FlutterWidgetData.dart';
 
@@ -30,13 +32,22 @@ class _MyAppState extends State<MyApp> {
     WidgetKit.reloadTimelines('test');
 
     final data = FlutterWidgetData('Hello From Flutter');
-    final resultString = await WidgetKit.getItem('testString', 'group.com.fasky');
+    final resultString = await WidgetKit.getItem(
+      'testString',
+      'group.com.fasky',
+    );
     final resultBool = await WidgetKit.getItem('testBool', 'group.com.fasky');
-    final resultNumber = await WidgetKit.getItem('testNumber', 'group.com.fasky');
-    final resultJsonString = await WidgetKit.getItem('testJson', 'group.com.fasky');
+    final resultNumber = await WidgetKit.getItem(
+      'testNumber',
+      'group.com.fasky',
+    );
+    final resultJsonString = await WidgetKit.getItem(
+      'testJson',
+      'group.com.fasky',
+    );
 
     var resultData;
-    if(resultJsonString != null) {
+    if (resultJsonString != null) {
       resultData = FlutterWidgetData.fromJson(jsonDecode(resultJsonString));
     }
 
@@ -50,31 +61,36 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('iOS Widget Showcase'),
-        ),
+        appBar: AppBar(title: const Text('iOS Widget Showcase')),
         body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Text(
-              'Enter a text 🙏🏻',
-            ),
-            Container(
-              margin: const EdgeInsets.only(left: 20, right: 20, bottom: 10),
-              child: TextField(
-                controller: textController
-              )),
-            RaisedButton(onPressed: () {
-              WidgetKit.setItem('widgetData', jsonEncode(FlutterWidgetData(textController.text)), 'group.com.fasky');
-              WidgetKit.reloadAllTimelines();
-            }, child: Text('Update Widget 🥳')),
-            RaisedButton(onPressed: () {
-              WidgetKit.removeItem('widgetData', 'group.com.fasky');
-              WidgetKit.reloadAllTimelines();
-            }, child: Text('Remove Widget Data ⚠️'))
-          ],
-        ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Text('Enter a text 🙏🏻'),
+              Container(
+                margin: const EdgeInsets.only(left: 20, right: 20, bottom: 10),
+                child: TextField(controller: textController),
+              ),
+              CupertinoButton(
+                onPressed: () {
+                  WidgetKit.setItem(
+                    'widgetData',
+                    jsonEncode(FlutterWidgetData(textController.text)),
+                    'group.com.fasky',
+                  );
+                  WidgetKit.reloadAllTimelines();
+                },
+                child: Text('Update Widget 🥳'),
+              ),
+              CupertinoButton(
+                onPressed: () {
+                  WidgetKit.removeItem('widgetData', 'group.com.fasky');
+                  WidgetKit.reloadAllTimelines();
+                },
+                child: Text('Remove Widget Data ⚠️'),
+              ),
+            ],
+          ),
         ),
       ),
     );

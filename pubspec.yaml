@@ -5,8 +5,8 @@ homepage: https://github.com/fasky-software/flutter_widgetkit
 repository: https://github.com/fasky-software/flutter_widgetkit
 
 environment:
-  sdk: ">=2.12.0 <3.0.0"
-  flutter: ">=1.20.0 <2.0.0"
+  sdk: '>=3.11.0 <4.0.0'
+  flutter: ">=3.41.0"
 
 dependencies:
   flutter:
